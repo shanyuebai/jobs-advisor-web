@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Steve Jobs Perspective Advisor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="studio" aria-label="交互式乔布斯视角顾问">
+        <aside class="signal-panel">
+          <div class="mark">
+            <span class="mark-dot"></span>
+            <span>Reality Distortion Console</span>
+          </div>
+          <canvas id="portraitCanvas" width="560" height="720" aria-label="抽象人物与产品信号视觉"></canvas>
+          <div class="quote-block">
+            <p id="quoteText">Focus is saying no to the hundred other good ideas.</p>
+            <button id="shuffleQuote" class="icon-button" title="换一句">↻</button>
+          </div>
+        </aside>
+
+        <section class="workbench">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Steve Jobs · 思维操作系统</p>
+              <h1>把想法放到聚光灯下。</h1>
+            </div>
+            <div class="status-stack">
+              <div class="status-pill" id="statusPill">Ready</div>
+              <div class="model-pill" id="modelPill">Offline Ready</div>
+              <div class="model-note" id="modelNote">本地离线规则可用</div>
+            </div>
+          </header>
+
+          <form id="advisorForm" class="composer">
+            <div class="mode-grid" role="radiogroup" aria-label="分析模式">
+              <label class="mode-card active">
+                <input type="radio" name="mode" value="product" checked />
+                <span>产品审判</span>
+                <small>体验、竞品、该砍什么</small>
+              </label>
+              <label class="mode-card">
+                <input type="radio" name="mode" value="focus" />
+                <span>减法策略</span>
+                <small>聚焦、优先级、资源取舍</small>
+              </label>
+              <label class="mode-card">
+                <input type="radio" name="mode" value="life" />
+                <span>人生决策</span>
+                <small>死亡过滤器、热爱、直觉</small>
+              </label>
+              <label class="mode-card">
+                <input type="radio" name="mode" value="pitch" />
+                <span>Pitch 打磨</span>
+                <small>一句话定义、发布会叙事</small>
+              </label>
+            </div>
+
+            <label class="input-label" for="promptInput">你的产品、决定或想法</label>
+            <textarea
+              id="promptInput"
+              rows="7"
+              placeholder="例如：我做了一个 AI 写作工具，面向独立创作者，功能很多但用户留存一般。帮我用乔布斯视角看看该砍什么。"
+            ></textarea>
+
+            <div class="controls">
+              <button type="button" id="sampleButton" class="secondary-button">填入样例</button>
+              <button type="submit" class="primary-button">开始审视</button>
+            </div>
+          </form>
+
+          <section class="answer" aria-live="polite">
+            <div class="answer-header">
+              <p class="eyebrow">Judgment</p>
+              <button id="copyButton" class="secondary-button small">复制结果</button>
+            </div>
+            <div id="answerOutput" class="answer-output">
+              <p class="empty-state">输入一个真实问题。不要给我形容词，给我产品、用户、第一屏、你最犹豫的那个取舍。</p>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
